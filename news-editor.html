@@ -90,7 +90,16 @@
 <div class="photo-caption-compose"><textarea id="photoCaption" style="min-height:76px" placeholder="ಫೋಟೋಗೆ ಸಂಬಂಧಿಸಿದ ಕ್ಯಾಪ್ಶನ್ ಇಲ್ಲಿ ಬರೆಯಿರಿ..."></textarea><button class="photo-caption-ai" onclick="generatePhotoCaption()">✦ AI ಕ್ಯಾಪ್ಶನ್ ರಚಿಸಿ</button></div>
 <div class="notice compact-note" id="photoCaptionStatus">ಫೋಟೋ ಸೇರಿಸಿದ ತಕ್ಷಣ Gemini API ಮೂಲಕ ಕ್ಯಾಪ್ಶನ್ ರಚಿಸಲು ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ. API Key ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಇರಬೇಕು.</div>
 </div>
-<input class="fileinput" id="upload"  type="file" accept="image/*,audio/*,.txt,.doc,.docx,.pdf"><button class="primary" style="margin-top:15px" onclick="nextFromRaw()">AI ಸುದ್ದಿ ರಚನೆಗೆ ಮುಂದುವರಿಯಿರಿ <span>→</span></button></div><div class="notice">🔒 ನೀವು ನೀಡಿದ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿ ಸುದ್ದಿ ರೂಪಿಸಿ. ದೃಢೀಕರಿಸದ ವಿವರಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಬೇಡಿ.</div></section>
+<input class="fileinput" id="upload"  type="file" accept="image/*,audio/*,.txt,.doc,.docx,.pdf"><button class="primary" style="margin-top:15px" onclick="nextFromRaw()">AI ಸುದ್ದಿ ರಚನೆಗೆ ಮುಂದುವರಿಯಿರಿ <span>→</span></button></div>
+<div class="panel" id="normalNewsPanel" style="border:1px solid #cfe3fb;background:#fbfdff">
+ <div class="panelhead"><div class="num" style="background:#e8f8ef;color:#0a9861">N</div><h3>ನಾರ್ಮಲ್ ಸುದ್ದಿ</h3></div>
+ <p class="sub">ಸಿದ್ಧವಾಗಿರುವ ಸುದ್ದಿಯನ್ನು ಇಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ. ಶೀರ್ಷಿಕೆ ಮತ್ತು ಸುದ್ದಿ ಪಠ್ಯವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಗುರುತಿಸಿ ಸುದ್ದಿ ಸಂಪಾದನೆ ವಿಭಾಗಕ್ಕೆ ಸೇರಿಸಲಾಗುತ್ತದೆ.</p>
+ <label class="fieldlabel" for="normalRaw">ಸಂಪೂರ್ಣ ಸುದ್ದಿ</label>
+ <textarea id="normalRaw" maxlength="12000" placeholder="ಉದಾ: ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಸುದ್ದಿಯ ಶೀರ್ಷಿಕೆ ಬರೆಯಿರಿ&#10;ಮುಂದಿನ ಸಾಲುಗಳಿಂದ ಸುದ್ದಿ ವರದಿ ಪಠ್ಯವನ್ನು ಸೇರಿಸಿ..."></textarea>
+ <div class="notice">ಶೀರ್ಷಿಕೆ / ಹೆಡಿಂಗ್ ಮತ್ತು ವರದಿ ಪಠ್ಯವನ್ನು AI ಮೂಲಕ ಗುರುತಿಸಲಾಗುತ್ತದೆ. AI ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಮೊದಲ ಸಾಲನ್ನು ಶೀರ್ಷಿಕೆಯಾಗಿ ಮತ್ತು ಉಳಿದ ಭಾಗವನ್ನು ವರದಿಯಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ.</div>
+ <button type="button" class="primary" style="background:linear-gradient(110deg,#0ca66b,#078653);box-shadow:0 8px 18px #0ca66b26" onclick="detectNormalNews()">ಶೀರ್ಷಿಕೆ ಮತ್ತು ಪಠ್ಯ ಗುರುತಿಸಿ →</button>
+</div>
+<div class="notice">🔒 ನೀವು ನೀಡಿದ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿ ಸುದ್ದಿ ರೂಪಿಸಿ. ದೃಢೀಕರಿಸದ ವಿವರಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸಬೇಡಿ.</div></section>
 <section class="screen" id="s2"><div class="backline"><button class="back" onclick="go(1)">‹</button><h2>AI ಸುದ್ದಿ ರಚನೆ</h2></div><div class="stepper"><div class="step done"><i>1</i><b>ಮಾಹಿತಿ ನೀಡಿ</b></div><div class="step active"><i>2</i><b>AI ರಚನೆ</b></div><div class="step"><i>3</i><b>ಸಂಪಾದನೆ</b></div><div class="step"><i>4</i><b>ಅಂತಿಮ</b></div></div><div class="aihead"><span class="spark">✦</span><div><b>AI ಬರವಣಿಗೆ ಆಯ್ಕೆಗಳು</b><small>ನಿಮ್ಮ ಸುದ್ದಿಗೆ ಸೂಕ್ತವಾದ ಸ್ವರೂಪ ಆರಿಸಿ</small></div></div><div class="panel"><label class="fieldlabel">ಸುದ್ದಿ ಪ್ರಕಾರ</label><select id="style"><option>ಸಾಮಾನ್ಯ ಸುದ್ದಿ</option><option>ಸ್ಥಳೀಯ ಸುದ್ದಿ</option><option>ಶಿಕ್ಷಣ ಸುದ್ದಿ</option><option>ಅಪಘಾತ / ತುರ್ತು ಸುದ್ದಿ</option><option>ಕಾರ್ಯಕ್ರಮ ವರದಿ</option><option>ಮರಣ ವಾರ್ತೆ</option><option>ಕ್ರೀಡಾ ಸುದ್ದಿ</option><option>ಅಧಿಕೃತ ಪ್ರಕಟಣೆ</option></select><label class="fieldlabel">ಪದಗಳ ಮಿತಿ</label><div class="options" id="wordchips"><button class="chip" onclick="chip(this)">50</button><button class="chip" onclick="chip(this)">80</button><button class="chip" onclick="chip(this)">100</button><button class="chip selected" onclick="chip(this)">140</button><button class="chip" onclick="chip(this)">200</button><button class="chip" onclick="chip(this)">300</button></div><label class="fieldlabel">ಭಾಷೆ</label><select id="language"><option>ಕನ್ನಡ</option><option>English</option></select><label class="fieldlabel">ಹೆಚ್ಚುವರಿ ಸೂಚನೆ (ಐಚ್ಛಿಕ)</label><input class="field" id="extra" placeholder="ಉದಾ: ದಿನಪತ್ರಿಕೆ ಶೈಲಿ"><div class="notice">AI ಕರಡು ಸಿದ್ಧವಾದ ನಂತರ ಶೀರ್ಷಿಕೆ, ಉಪಶೀರ್ಷಿಕೆ ಮತ್ತು ವರದಿಯನ್ನು ನೀವು ಸಂಪಾದಿಸಬಹುದು.</div><button class="primary" onclick="makeDraft()">ಕರಡು ಸಿದ್ಧಪಡಿಸಿ <span>→</span></button></div></section>
 <section class="screen" id="s3"><div class="backline"><button class="back" onclick="go(2)">‹</button><h2>ಸುದ್ದಿ ಸಂಪಾದನೆ</h2></div><div class="stepper"><div class="step done"><i>1</i><b>ಮಾಹಿತಿ ನೀಡಿ</b></div><div class="step done"><i>2</i><b>AI ರಚನೆ</b></div><div class="step active"><i>3</i><b>ಸಂಪಾದನೆ</b></div><div class="step"><i>4</i><b>ಅಂತಿಮ</b></div></div><div class="panel"><div class="aihead"><span class="spark">✎</span><div><b>ಸುದ್ದಿಯ ಕರಡು</b><small>ಪ್ರತಿ ಭಾಗವನ್ನು ತಿದ್ದಬಹುದು</small></div></div><label class="fieldlabel">ಶೀರ್ಷಿಕೆ</label><input class="field" id="headline" placeholder="ಸುದ್ದಿಯ ಶೀರ್ಷಿಕೆ"><label class="fieldlabel">ಉಪಶೀರ್ಷಿಕೆ</label><textarea id="deck" style="min-height:75px" placeholder="ಸಂಕ್ಷಿಪ್ತ ಉಪಶೀರ್ಷಿಕೆ"></textarea><label class="fieldlabel">ಸುದ್ದಿ ವರದಿ</label>
 <div class="edit-toolbar" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px">
@@ -349,6 +358,65 @@ const bGIS=document.createElement('script');bGIS.src='https://accounts.google.co
 document.getElementById('photoUpload')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f||!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{bImageData=String(rd.result);const im=document.getElementById('photoPreview');im.src=bImageData;im.style.display='block';document.getElementById('cropViewport').style.display='block';document.getElementById('photoPlaceholder').style.display='none';bShowImage();bSave();toast('ಫೋಟೋ ಪೂರ್ವವೀಕ್ಷಣೆ ಸಿದ್ಧ ✓');if(document.getElementById('photoCaption'))bAutoCaption()};rd.readAsDataURL(f)},true);
 document.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ')&&b.closest('#s3'))b.onclick=()=>document.getElementById('photoUpload').click()});
 let bTimer;['raw','headline','deck','body','keyPoints','photoCaption'].forEach(id=>document.getElementById(id)?.addEventListener('input',()=>{clearTimeout(bTimer);bTimer=setTimeout(()=>bSave(),400)}));document.getElementById('keyPoints')?.addEventListener('blur',e=>{e.target.value=cleanKeyPoints(e.target.value);bSave()});window.addEventListener('beforeunload',bSave);document.addEventListener('DOMContentLoaded',bRender);
+
+/* Normal news: detect title and body, then populate the existing editor */
+async function detectNormalNews(){
+ const source=(document.getElementById('normalRaw')?.value||'').trim();
+ if(!source){toast('ಮೊದಲು ನಾರ್ಮಲ್ ಸುದ್ದಿ ಪಠ್ಯ ಸೇರಿಸಿ');return}
+ const button=document.querySelector('#normalNewsPanel button.primary');
+ const key=(document.getElementById('geminiKey')?.value||'').trim();
+ const fallback=()=>{
+   const lines=source.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   let headline='',body='';
+   const h=source.match(/(?:ಶೀರ್ಷಿಕೆ|ಹೆಡಿಂಗ್|headline|title)\s*[:：-]\s*([^\r\n]+)/i);
+   if(h){headline=h[1].trim();body=source.replace(h[0],'').replace(/(?:ಸುದ್ದಿ\s*(?:ಪಠ್ಯ|ವರದಿ)?|ಪಠ್ಯ|ವಿವರ)\s*[:：-]\s*/i,'').trim()}
+   else if(lines.length>1){headline=lines[0].replace(/^(?:ಶೀರ್ಷಿಕೆ|ಹೆಡಿಂಗ್)\s*[:：-]\s*/i,'').trim();body=lines.slice(1).join('\n')}
+   else {headline=lines[0]||'';body=''}
+   return {headline,body};
+ };
+ const apply=(r)=>{
+   document.getElementById('raw').value=source;
+   document.getElementById('headline').value=(r.headline||'').trim();
+   document.getElementById('deck').value=(r.deck||'').trim();
+   document.getElementById('body').value=(r.body||'').trim();
+   document.getElementById('keyPoints').value='';
+   if(typeof updateCount==='function')updateCount();
+   if(typeof updateWords==='function')updateWords();
+   if(typeof pushEditState==='function')pushEditState();
+   go(3);
+   toast('ನಾರ್ಮಲ್ ಸುದ್ದಿಯ ಶೀರ್ಷಿಕೆ ಮತ್ತು ಪಠ್ಯ ಸಂಪಾದನೆಗೆ ಸೇರಿಸಲಾಗಿದೆ');
+ };
+ if(button){button.disabled=true;button.textContent='ಗುರುತಿಸಲಾಗುತ್ತಿದೆ…'}
+ try{
+   if(!key){apply(fallback());toast('AI Key ಇಲ್ಲದ ಕಾರಣ ಮೊದಲ ಸಾಲಿನ ಆಧಾರದಲ್ಲಿ ವಿಭಾಗಿಸಲಾಗಿದೆ');return}
+   const selected=document.getElementById('geminiModel')?.value||'auto';
+   const cfg=(document.getElementById('geminiModels')?.value||'gemini-2.5-flash,gemini-2.5-pro').split(',').map(x=>x.trim()).filter(Boolean);
+   const models=[...(selected!=='auto'?[selected]:[]),...cfg,'gemini-2.5-flash','gemini-2.5-pro'].filter((x,i,a)=>x&&a.indexOf(x)===i);
+   const prompt=`ಕೆಳಗಿನ ಸಿದ್ಧ ಸುದ್ದಿಯನ್ನು ಯಾವುದೇ ಹೊಸ ಮಾಹಿತಿ ಸೇರಿಸದೆ ಮೂರು ಭಾಗಗಳಾಗಿ ಗುರುತಿಸಿ. ಮೊದಲಿಗೆ ಇರುವ ಮುಖ್ಯ ಹೆಡಿಂಗ್ ಅನ್ನು headline ಆಗಿ, ಇದ್ದರೆ ಪ್ರತ್ಯೇಕ ಉಪಶೀರ್ಷಿಕೆಯನ್ನು deck ಆಗಿ, ಉಳಿದ ಸಂಪೂರ್ಣ ಸುದ್ದಿವರದಿಯನ್ನು body ಆಗಿ ನೀಡಿ. ಪಠ್ಯದಲ್ಲಿರುವ ವಾಕ್ಯಗಳನ್ನು ಬದಲಾಯಿಸಬೇಡಿ ಅಥವಾ ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸಬೇಡಿ. ಪ್ರತ್ಯೇಕ ಉಪಶೀರ್ಷಿಕೆ ಇಲ್ಲದಿದ್ದರೆ deck ಖಾಲಿ ಇರಲಿ. JSON ಮಾತ್ರ ನೀಡಿ: {"headline":"","deck":"","body":""}\n\nಸುದ್ದಿ:\n${source}`;
+   let lastError='';
+   for(const model of models){
+     try{
+       const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{
+         method:'POST',headers:{'Content-Type':'application/json'},
+         body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.1}})
+       });
+       if(!response.ok){lastError='HTTP '+response.status;continue}
+       const data=await response.json();
+       const out=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+       const result=JSON.parse(out.replace(/^```json\s*/i,'').replace(/```$/,'').trim());
+       if(!result.headline||!result.body)throw new Error('ಶೀರ್ಷಿಕೆ ಅಥವಾ ಪಠ್ಯ ಗುರುತಿಸಲಾಗಲಿಲ್ಲ');
+       apply(result);return;
+     }catch(err){lastError=err.message||'AI ದೋಷ'}
+   }
+   apply(fallback());
+   toast('AI ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಾಗಲಿಲ್ಲ; ಸಾಲುಗಳ ಆಧಾರದಲ್ಲಿ ವಿಭಾಗಿಸಲಾಗಿದೆ');
+ }catch(err){
+   apply(fallback());
+   toast('ಸ್ವಯಂಚಾಲಿತ ಗುರುತಿಸುವಿಕೆಯಲ್ಲಿ ಸಮಸ್ಯೆ; ಸರಳ ವಿಭಾಗ ಬಳಸಲಾಗಿದೆ');
+ }finally{
+   if(button){button.disabled=false;button.textContent='ಶೀರ್ಷಿಕೆ ಮತ್ತು ಪಠ್ಯ ಗುರುತಿಸಿ →'}
+ }
+}
 </script>
 
 </body></html>
